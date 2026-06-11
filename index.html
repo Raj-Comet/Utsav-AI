@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UtsavAI is a festival marketing automation platform for AI poster generation, delivery, and analytics." />
+  <title>UtsavAI | SaaS Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">UA</div>
+        <div>
+          <div class="brand-name">UtsavAI</div>
+          <div class="brand-subtitle">Festival growth automation</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="#dashboard"><i class="fa-solid fa-chart-line"></i><span>Admin Dashboard</span></a>
+        <a class="nav-item" href="#generator"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Poster Generator</span></a>
+        <a class="nav-item" href="#analytics"><i class="fa-solid fa-chart-column"></i><span>Analytics</span></a>
+        <a class="nav-item" href="#landing"><i class="fa-solid fa-house"></i><span>Landing Page</span></a>
+        <a class="nav-item" href="#pricing"><i class="fa-solid fa-credit-card"></i><span>Pricing</span></a>
+        <a class="nav-item" href="#automation"><i class="fa-solid fa-robot"></i><span>Automation</span></a>
+        <a class="nav-item" href="#client-dashboard"><i class="fa-solid fa-user-gear"></i><span>Client Dashboard</span></a>
+        <a class="nav-item" href="#portal"><i class="fa-solid fa-user-shield"></i><span>Client Portal</span></a>
+      </nav>
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">System status</div>
+        <div class="status-row"><span class="status-dot online"></span> Production ready</div>
+        <div class="status-meta">99.98% workflow success rate</div>
+      </div>
+      <div class="sidebar-footer">
+        <div><i class="fa-brands fa-whatsapp"></i> WhatsApp delivery enabled</div>
+        <div><i class="fa-solid fa-shield-halved"></i> Secure business accounts</div>
+      </div>
+    </aside>
+
+    <div class="main-stack">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Investor Demo / UtsavAI Platform</p>
+          <h1>Real SaaS operations for festival marketing teams</h1>
+          <p class="topbar-copy">A polished admin view that shows acquisition, automation, delivery, and revenue in one production-style workspace.</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="pill"><i class="fa-solid fa-circle-check"></i> Live demo mode</div>
+          <button class="primary-button" id="startWorkflow"><i class="fa-solid fa-play"></i> Run poster workflow</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="dashboard">
+          <div class="hero-grid">
+            <article class="hero-panel glass-card">
+              <div class="hero-panel-head">
+                <div>
+                  <p class="section-kicker">Executive overview</p>
+                  <h2>Admin Dashboard</h2>
+                </div>
+                <div class="date-chip"><i class="fa-regular fa-calendar"></i> Jun 11, 2026</div>
+              </div>
+              <div class="hero-metrics">
+                <div class="metric-card accent">
+                  <span>Total Subscribers</span>
+                  <strong>42,880</strong>
+                  <small>+18.4% this month</small>
+                </div>
+                <div class="metric-card">
+                  <span>Total Generated Posters</span>
+                  <strong>186,420</strong>
+                  <small>+12.1% vs last quarter</small>
+                </div>
+                <div class="metric-card">
+                  <span>Upcoming Festivals</span>
+                  <strong>14</strong>
+                  <small>Next 60 days</small>
+                </div>
+                <div class="metric-card">
+                  <span>Revenue Analytics</span>
+                  <strong>₹48.6L</strong>
+                  <small>MRR + upsells</small>
+                </div>
+              </div>
+              <div class="hero-insights">
+                <div class="insight-strip">
+                  <div><span>WhatsApp Deliveries</span><strong>128,904</strong></div>
+                  <div><span>Email Deliveries</span><strong>52,771</strong></div>
+                  <div><span>AI Poster Success</span><strong>98.7%</strong></div>
+                  <div><span>Business Accounts</span><strong>3,214</strong></div>
+                </div>
+                <div class="automation-card">
+                  <div class="automation-card-head">
+                    <div>
+                      <span class="section-kicker">AI Automation Status</span>
+                      <h3>Live content pipeline</h3>
+                    </div>
+                    <span class="live-badge"><i class="fa-solid fa-bolt"></i> Auto scaling</span>
+                  </div>
+                  <div class="automation-stats">
+                    <div>
+                      <strong>1.9s</strong>
+                      <span>Average poster generation</span>
+                    </div>
+                    <div>
+                      <strong>27</strong>
+                      <span>Templates active</span>
+                    </div>
+                    <div>
+                      <strong>96%</strong>
+                      <span>Brand compliance</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card side-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Upcoming festival calendar</p>
+                  <h3>Launch queue</h3>
+                </div>
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <div class="calendar-list" id="calendarList"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="glass-card chart-card wide">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Revenue analytics</p>
+                  <h3>Monthly growth + campaign impact</h3>
+                </div>
+                <span class="mini-tag positive">+24.7% YoY</span>
+              </div>
+              <canvas id="revenueChart" height="120"></canvas>
+            </article>
+
+            <article class="glass-card chart-card">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Subscription plan distribution</p>
+                  <h3>Plan mix</h3>
+                </div>
+              </div>
+              <canvas id="planChart" height="220"></canvas>
+            </article>
+
+            <article class="glass-card chart-card">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">AI poster generation statistics</p>
+                  <h3>Workflow efficiency</h3>
+                </div>
+              </div>
+              <canvas id="posterChart" height="220"></canvas>
+            </article>
+          </div>
+
+          <div class="dashboard-grid lower-grid">
+            <article class="glass-card table-card wide">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Recent poster activity</p>
+                  <h3>Latest campaigns</h3>
+                </div>
+                <span class="mini-tag">Live feed</span>
+              </div>
+              <div class="activity-table">
+                <div class="activity-row activity-header">
+                  <span>Festival</span><span>Brand</span><span>Status</span><span>Channel</span><span>Time</span>
+                </div>
+                <div class="activity-row"><span>Ganesh Utsav</span><span>Surya Foods</span><span class="badge success">Delivered</span><span>WhatsApp</span><span>2m ago</span></div>
+                <div class="activity-row"><span>Navratri</span><span>Jewel Kart</span><span class="badge processing">Generating</span><span>Email</span><span>8m ago</span></div>
+                <div class="activity-row"><span>Diwali</span><span>Pulse Retail</span><span class="badge success">Delivered</span><span>WhatsApp</span><span>13m ago</span></div>
+                <div class="activity-row"><span>Onam</span><span>GreenMart</span><span class="badge review">Brand review</span><span>Dashboard</span><span>19m ago</span></div>
+                <div class="activity-row"><span>Christmas</span><span>Zen Spa</span><span class="badge success">Delivered</span><span>Email</span><span>41m ago</span></div>
+              </div>
+            </article>
+
+            <article class="glass-card business-card">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Business account management</p>
+                  <h3>Accounts under management</h3>
+                </div>
+              </div>
+              <div class="account-list">
+                <div class="account-item">
+                  <div>
+                    <strong>Aarambh Retail</strong>
+                    <span>Enterprise · 18 teams</span>
+                  </div>
+                  <div class="account-status ok">Active</div>
+                </div>
+                <div class="account-item">
+                  <div>
+                    <strong>Shakti FMCG</strong>
+                    <span>Growth · 11 teams</span>
+                  </div>
+                  <div class="account-status pending">Review</div>
+                </div>
+                <div class="account-item">
+                  <div>
+                    <strong>Divine Homes</strong>
+                    <span>Pro · 7 teams</span>
+                  </div>
+                  <div class="account-status ok">Active</div>
+                </div>
+              </div>
+              <div class="business-foot">
+                <div><strong>3,214</strong><span>business seats</span></div>
+                <div><strong>94%</strong><span>renewal rate</span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+        
+          <section class="view" id="portal">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Client Portal</p>
+                <h2>Authentication and client onboarding</h2>
+                <p>Create a secure client account, store brand details, and hand off to the manual service team after login.</p>
+              </div>
+              <span class="mini-tag">Manual delivery workflow</span>
+            </div>
+
+            <div class="auth-shell">
+              <article class="glass-card auth-card">
+                <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+                  <button class="auth-tab active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Login</button>
+                  <button class="auth-tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">Register</button>
+                </div>
+
+                <div class="auth-panels">
+                  <section class="auth-panel active" data-auth-panel="login" role="tabpanel">
+                    <div class="panel-head auth-panel-head">
+                      <div>
+                        <p class="section-kicker">Welcome back</p>
+                        <h3>Login to your account</h3>
+                      </div>
+                      <span class="mini-tag">Secure sign in</span>
+                    </div>
+
+                    <form id="loginForm" class="auth-form">
+                      <div class="field-group">
+                        <label>Login As</label>
+                        <div class="role-switch" role="radiogroup" aria-label="Login role">
+                          <label class="role-option"><input type="radio" name="loginRole" value="client" checked><span>Client</span></label>
+                          <label class="role-option"><input type="radio" name="loginRole" value="admin"><span>Admin</span></label>
+                        </div>
+                      </div>
+                      <div class="field-group">
+                        <label for="loginIdentifier">Username or Email</label>
+                        <input id="loginIdentifier" name="loginIdentifier" type="text" placeholder="Enter username or email" autocomplete="username">
+                        <small class="field-message" data-login-message="identifier"></small>
+                      </div>
+                      <div class="field-group password-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrap">
+                          <input id="loginPassword" name="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+                          <button type="button" class="password-toggle" data-toggle="loginPassword"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                        <small class="field-message" data-login-message="password"></small>
+                      </div>
+                      <div class="form-row split">
+                        <label class="check-wrap"><input type="checkbox" id="rememberMe"> Remember Me</label>
+                        <a href="#" class="forgot-link" id="forgotPasswordLink">Forgot Password?</a>
+                      </div>
+                      <div class="form-actions">
+                        <button class="primary-button auth-submit" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+                      </div>
+                    </form>
+                  </section>
+
+                  <section class="auth-panel" data-auth-panel="register" role="tabpanel">
+                    <div class="panel-head auth-panel-head">
+                      <div>
+                        <p class="section-kicker">New client</p>
+                        <h3>Create your portal account</h3>
+                      </div>
+                      <span class="mini-tag positive">Client ID auto-generated</span>
+                    </div>
+
+                    <form id="registerForm" class="auth-form">
+                      <div class="auth-grid">
+                        <div class="field-group">
+                          <label for="fullName">Full Name</label>
+                          <input id="fullName" name="fullName" type="text" value="Raj Sharma" placeholder="Raj Sharma" autocomplete="name">
+                          <small class="field-message" data-error-for="fullName"></small>
+                        </div>
+                        <div class="field-group">
+                          <label for="registerEmail">Email Address</label>
+                          <input id="registerEmail" name="email" type="email" value="raj@example.com" placeholder="raj@example.com" autocomplete="email">
+                          <small class="field-message" data-error-for="email"></small>
+                        </div>
+                        <div class="field-group">
+                          <label for="companyName">Company Name</label>
+                          <input id="companyName" name="companyName" type="text" value="Raj Retail" placeholder="Raj Retail" autocomplete="organization">
+                          <small class="field-message" data-error-for="companyName"></small>
+                        </div>
+                        <div class="field-group">
+                          <label for="registerUsername">Username</label>
+                          <input id="registerUsername" name="username" type="text" value="raj123" placeholder="raj123" autocomplete="username">
+                          <small class="field-message" data-error-for="username"></small>
+                        </div>
+                        <div class="field-group password-group">
+                          <label for="registerPassword">Password</label>
+                          <div class="password-wrap">
+                            <input id="registerPassword" name="password" type="password" value="raj12345" placeholder="Minimum 8 characters" autocomplete="new-password">
+                            <button type="button" class="password-toggle" data-toggle="registerPassword"><i class="fa-solid fa-eye"></i></button>
+                          </div>
+                          <small class="field-message" data-error-for="password"></small>
+                        </div>
+                        <div class="field-group password-group">
+                          <label for="registerConfirmPassword">Retype Password</label>
+                          <div class="password-wrap">
+                            <input id="registerConfirmPassword" name="confirmPassword" type="password" value="raj12345" placeholder="Retype password" autocomplete="new-password">
+                            <button type="button" class="password-toggle" data-toggle="registerConfirmPassword"><i class="fa-solid fa-eye"></i></button>
+                          </div>
+                          <small class="field-message" data-error-for="confirmPassword"></small>
+                        </div>
+                      </div>
+
+                      <div class="auth-meta-card">
+                        <strong>Backend-ready flow</strong>
+                        <p>Registration is saved to local storage now, but the same payload can later be posted to your server and email provider.</p>
+                      </div>
+
+                      <div class="form-actions">
+                        <button class="primary-button auth-submit" type="submit"><i class="fa-solid fa-user-plus"></i> Register</button>
+                      </div>
+                    </form>
+                  </section>
+                </div>
+              </article>
+
+              <article class="glass-card auth-side-card">
+                <div class="panel-head">
+                  <div>
+                    <p class="section-kicker">API placeholders</p>
+                    <h3>Backend integration map</h3>
+                  </div>
+                </div>
+
+                <div class="endpoint-list">
+                  <div class="endpoint-item"><strong>POST /api/auth/register</strong><span>Create account</span></div>
+                  <div class="endpoint-item"><strong>POST /api/auth/login</strong><span>Validate credentials</span></div>
+                  <div class="endpoint-item"><strong>POST /api/auth/send-welcome-email</strong><span>Send welcome email</span></div>
+                  <div class="endpoint-item"><strong>POST /api/auth/forgot-password</strong><span>Reset access</span></div>
+                  <div class="endpoint-item"><strong>GET /api/client/profile</strong><span>Load client data</span></div>
+                </div>
+
+                <div class="manual-callout">
+                  <strong>Suggested service model</strong>
+                  <p>Use the portal for client self-entry, then let your team manually approve profile details, create assets, and release the final files.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="portal-grid">
+              <article class="glass-card portal-profile-card">
+                <div class="portal-profile-header">
+                  <div class="profile-avatar">AK</div>
+                  <div>
+                    <p class="section-kicker">Profile summary</p>
+                    <h3>Aarav Khanna</h3>
+                    <span>Owner, Khanna Retail Group</span>
+                  </div>
+                  <div class="profile-status">Verified</div>
+                </div>
+
+                <div class="profile-fields">
+                  <div class="profile-field">
+                    <label>Business name</label>
+                    <strong>Khanna Retail Group</strong>
+                  </div>
+                  <div class="profile-field">
+                    <label>Email</label>
+                    <strong>aarav@khannaretail.com</strong>
+                  </div>
+                  <div class="profile-field">
+                    <label>Phone</label>
+                    <strong>+91 98765 43210</strong>
+                  </div>
+                  <div class="profile-field">
+                    <label>Location</label>
+                    <strong>Ahmedabad, Gujarat</strong>
+                  </div>
+                </div>
+
+                <div class="portal-asset-box">
+                  <div>
+                    <label>Logo upload</label>
+                    <strong>khanna-logo.svg</strong>
+                  </div>
+                  <div>
+                    <label>Profile photo</label>
+                    <strong>client-photo.jpg</strong>
+                  </div>
+                  <div>
+                    <label>Brand colors</label>
+                    <strong>#0B1F33 / #58D3FF / #FFB84D</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="glass-card portal-form-card">
+                <div class="panel-head">
+                  <div>
+                    <p class="section-kicker">Service intake</p>
+                    <h3>Client details form</h3>
+                  </div>
+                  <span class="mini-tag">Saved manually</span>
+                </div>
+
+                <div class="portal-form-grid">
+                  <div class="input-card"><label>Client name</label><input type="text" value="Aarav Khanna"></div>
+                  <div class="input-card"><label>Brand name</label><input type="text" value="Khanna Retail Group"></div>
+                  <div class="input-card"><label>Business photo URL</label><input type="text" value="/assets/clients/aarav.jpg"></div>
+                  <div class="input-card"><label>Logo file</label><input type="text" value="khanna-logo.svg"></div>
+                  <div class="input-card full"><label>Service notes</label><textarea rows="4">Need 12 festive posters, WhatsApp delivery, Hindi caption, premium branding, and same-day approval.</textarea></div>
+                </div>
+
+                <div class="portal-actions-row">
+                  <button class="primary-button" type="button"><i class="fa-solid fa-floppy-disk"></i> Save profile</button>
+                  <button class="secondary-button" type="button"><i class="fa-solid fa-paper-plane"></i> Submit request</button>
+                </div>
+              </article>
+
+              <article class="glass-card portal-workflow-card">
+                <div class="panel-head">
+                  <div>
+                    <p class="section-kicker">Manual service delivery</p>
+                    <h3>Human-managed fulfillment board</h3>
+                  </div>
+                  <span class="mini-tag positive">Ops team active</span>
+                </div>
+
+                <div class="manual-flow">
+                  <div class="manual-step done"><span>1</span><div><strong>Receive client brief</strong><p>Collect logo, photo, brand name, and campaign goals.</p></div></div>
+                  <div class="manual-step done"><span>2</span><div><strong>Prepare creative draft</strong><p>Designer builds the first poster and caption set.</p></div></div>
+                  <div class="manual-step active"><span>3</span><div><strong>Human review</strong><p>Team checks branding, spelling, offer accuracy, and timing.</p></div></div>
+                  <div class="manual-step"><span>4</span><div><strong>Approve and deliver</strong><p>Ops sends final files manually to WhatsApp and email.</p></div></div>
+                </div>
+
+                <div class="portal-callout">
+                  <strong>Suggested manual operating model</strong>
+                  <p>Use the portal as the single source of truth, then keep a human approval step before any delivery. This makes the service feel premium, reduces mistakes, and gives you control over every customer output.</p>
+                </div>
+              </article>
+
+              <article class="glass-card portal-queue-card">
+                <div class="panel-head">
+                  <div>
+                    <p class="section-kicker">Request queue</p>
+                    <h3>Active client jobs</h3>
+                  </div>
+                </div>
+                <div class="queue-list">
+                  <div class="queue-item"><strong>Khanna Retail Group</strong><span>12 posters · Raksha Bandhan</span><small>Awaiting final approval</small></div>
+                  <div class="queue-item"><strong>Heritage Spa</strong><span>8 posters · Navratri</span><small>Caption review in progress</small></div>
+                  <div class="queue-item"><strong>Nova Furnishings</strong><span>24 posters · Diwali</span><small>Queued for manual delivery</small></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        <section class="view" id="client-dashboard">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Client Dashboard</p>
+              <h2>Welcome User</h2>
+              <p>Your portal summary updates automatically after login.</p>
+            </div>
+            <button class="secondary-button" type="button" id="clientLogoutButton"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+
+          <div class="client-dashboard-grid">
+            <article class="glass-card client-summary-card">
+              <div class="client-welcome-row">
+                <div class="profile-avatar client-avatar">AK</div>
+                <div>
+                  <p class="section-kicker">Signed in</p>
+                  <h3 id="clientWelcomeName">Aarav Khanna</h3>
+                  <p id="clientWelcomeCompany">Khanna Retail Group</p>
+                </div>
+                <div class="profile-status" id="clientRoleBadge">Client</div>
+              </div>
+
+              <div class="client-stats-grid">
+                <div class="client-stat"><span>Client ID</span><strong id="clientDashboardId">Client100001</strong></div>
+                <div class="client-stat"><span>Company Name</span><strong id="clientDashboardCompany">Khanna Retail Group</strong></div>
+                <div class="client-stat"><span>Subscription Status</span><strong id="clientSubscriptionStatus">Active Pro</strong></div>
+                <div class="client-stat"><span>Generated Posters</span><strong id="clientPosterCount">126</strong></div>
+              </div>
+            </article>
+
+            <article class="glass-card client-summary-card">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Account Overview</p>
+                  <h3>Profile information</h3>
+                </div>
+              </div>
+              <div class="client-profile-list">
+                <div><label>Email</label><strong id="clientDashboardEmail">aarav@khannaretail.com</strong></div>
+                <div><label>Username</label><strong id="clientDashboardUsername">aarav123</strong></div>
+                <div><label>Role</label><strong id="clientDashboardRole">Client</strong></div>
+                <div><label>Welcome Email</label><strong id="clientWelcomeEmailStatus">Sent successfully</strong></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid client-activity-grid">
+            <article class="glass-card table-card wide">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Recent activity</p>
+                  <h3>Latest generated posters</h3>
+                </div>
+                <span class="mini-tag">Client view</span>
+              </div>
+              <div class="client-activity-list">
+                <div class="client-activity-item"><strong>Raksha Bandhan</strong><span>12 posters approved</span><small>Delivered by ops team</small></div>
+                <div class="client-activity-item"><strong>Navratri</strong><span>8 posters in progress</span><small>Waiting for final review</small></div>
+                <div class="client-activity-item"><strong>Diwali</strong><span>24 posters scheduled</span><small>Manual delivery planned</small></div>
+              </div>
+            </article>
+
+            <article class="glass-card client-summary-card">
+              <div class="panel-head">
+                <div>
+                  <p class="section-kicker">Quick actions</p>
+                  <h3>What happens next</h3>
+                </div>
+              </div>
+              <div class="client-next-steps">
+                <div class="next-step done"><span>1</span><p>Profile saved in local storage</p></div>
+                <div class="next-step done"><span>2</span><p>Welcome email simulated</p></div>
+                <div class="next-step active"><span>3</span><p>Team reviews client brief manually</p></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="generator">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">AI poster generator demo</p>
+              <h2>Interactive workflow simulation</h2>
+              <p>Upload a logo, choose a festival, generate the poster, apply branding, create a caption, and deliver it to WhatsApp.</p>
+            </div>
+          </div>
+          <div class="generator-layout">
+            <article class="glass-card generator-card">
+              <div class="workflow-steps" id="workflowSteps">
+                <div class="workflow-step active"><span>1</span><div><strong>Upload Logo</strong><p>Add brand asset</p></div></div>
+                <div class="workflow-step"><span>2</span><div><strong>Choose Festival</strong><p>Pick campaign type</p></div></div>
+                <div class="workflow-step"><span>3</span><div><strong>Generate AI Poster</strong><p>Create visual draft</p></div></div>
+                <div class="workflow-step"><span>4</span><div><strong>Apply Branding</strong><p>Auto-align brand kit</p></div></div>
+                <div class="workflow-step"><span>5</span><div><strong>Generate Caption</strong><p>Write social copy</p></div></div>
+                <div class="workflow-step"><span>6</span><div><strong>Deliver to WhatsApp</strong><p>Send to customers</p></div></div>
+              </div>
+              <div class="generator-controls">
+                <button class="primary-button" id="runGenerator"><i class="fa-solid fa-play"></i> Run workflow</button>
+                <button class="secondary-button" id="resetGenerator"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+              </div>
+              <div class="generator-progress">
+                <div class="progress-bar"><span id="workflowProgress"></span></div>
+                <div class="progress-meta"><span id="workflowState">Ready to simulate a new campaign.</span><span id="workflowStepCount">0/6 completed</span></div>
+              </div>
+            </article>
+
+            <article class="glass-card preview-card">
+              <div class="poster-preview">
+                <div class="poster-top">
+                  <div>
+                    <span class="section-kicker">Generated poster preview</span>
+                    <h3 id="posterTitle">Ganesh Utsav Mega Sale</h3>
+                  </div>
+                  <div class="poster-brand">UtsavAI</div>
+                </div>
+                <div class="poster-visual">
+                  <div class="poster-badge">Festival Ready</div>
+                  <div class="poster-main-copy">
+                    <span>Festive offers from</span>
+                    <strong id="posterBrand">Surya Foods</strong>
+                    <p id="posterCaption">Celebrate with curated offers, branded visuals, and instant customer delivery.</p>
+                  </div>
+                  <div class="poster-stats">
+                    <div><strong>AI</strong><span>Auto layout</span></div>
+                    <div><strong>Brand</strong><span>Verified</span></div>
+                    <div><strong>WA</strong><span>Delivered</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="generator-log" id="workflowLog"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="analytics">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Analytics section</p>
+              <h2>Performance intelligence</h2>
+              <p>Charts for campaign throughput, engagement, delivery channels, and conversion health.</p>
+            </div>
+          </div>
+          <div class="analytics-grid">
+            <article class="glass-card chart-card tall"><canvas id="deliveryChart"></canvas></article>
+            <article class="glass-card chart-card tall"><canvas id="engagementChart"></canvas></article>
+            <article class="glass-card chart-card tall"><canvas id="seasonalityChart"></canvas></article>
+            <article class="glass-card chart-card tall"><canvas id="automationChart"></canvas></article>
+          </div>
+        </section>
+
+        <section class="view" id="landing">
+          <div class="landing-hero glass-card">
+            <div>
+              <p class="section-kicker">Landing page</p>
+              <h2>Run festival marketing on autopilot</h2>
+              <p>Generate posters, manage brands, deliver campaigns, and track revenue from a single SaaS control center.</p>
+              <div class="hero-actions">
+                <button class="primary-button" data-view-jump="generator">Try generator demo</button>
+                <button class="secondary-button" data-view-jump="dashboard">Open dashboard</button>
+              </div>
+            </div>
+            <div class="landing-card-stack">
+              <div class="floating-card">
+                <span>Instant delivery</span>
+                <strong>WhatsApp + Email automation</strong>
+              </div>
+              <div class="floating-card">
+                <span>AI efficiency</span>
+                <strong>Poster workflows in under 2 seconds</strong>
+              </div>
+              <div class="floating-card">
+                <span>Business growth</span>
+                <strong>Higher subscriber retention and upsells</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="pricing">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Pricing</p>
+              <h2>Built for scale</h2>
+            </div>
+          </div>
+          <div class="pricing-grid">
+            <article class="glass-card pricing-card"><h3>Starter</h3><strong>₹4,999</strong><p>For small retail teams launching seasonal offers.</p></article>
+            <article class="glass-card pricing-card featured"><h3>Growth</h3><strong>₹14,999</strong><p>For multi-location brands using AI automation daily.</p></article>
+            <article class="glass-card pricing-card"><h3>Enterprise</h3><strong>Custom</strong><p>For companies needing brand governance and SLAs.</p></article>
+          </div>
+        </section>
+
+        <section class="view" id="automation">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Automation</p>
+              <h2>How the platform scales</h2>
+              <p>Campaigns route through AI generation, review, brand enforcement, and multi-channel delivery.</p>
+            </div>
+          </div>
+          <div class="automation-flow glass-card">
+            <div class="flow-node">Brand assets</div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node">AI poster engine</div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node">Caption writer</div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node">WhatsApp + Email</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="auth-modal" id="registrationModal" aria-hidden="true">
+    <div class="auth-modal-backdrop" data-modal-dismiss></div>
+    <div class="auth-modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="registrationModalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="section-kicker">Registration Successful</p>
+          <h3 id="registrationModalTitle">Registration Successful</h3>
+        </div>
+        <button class="modal-close" type="button" id="registrationModalClose" aria-label="Close confirmation modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="registration-summary">
+        <div class="summary-card"><span>Client ID</span><strong id="registrationClientId">Client123456</strong></div>
+        <div class="summary-card"><span>Username</span><strong id="registrationUsername">raj123</strong></div>
+        <div class="summary-card"><span>Email</span><strong id="registrationEmail">raj@example.com</strong></div>
+      </div>
+
+      <div class="auth-modal-copy">
+        <p id="registrationWelcomeCopy">Your account has been created successfully and the welcome email has been prepared.</p>
+        <div class="auth-email-box">
+          <strong>Welcome email sent successfully to raj@example.com</strong>
+          <pre id="registrationEmailPreview">Subject: Welcome to UtsavAI</pre>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="primary-button" type="button" id="registrationContinueButton"><i class="fa-solid fa-right-to-bracket"></i> Continue to Login</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-toast" id="demoToast">Workflow step completed</div>
+  <script src="js/app.js"></script>
+</body>
+</html>
